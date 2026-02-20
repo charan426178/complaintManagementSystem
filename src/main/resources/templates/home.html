@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<link rel="stylesheet" th:href="@{/css/premium-dashboard.css}">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>CMS</h2>
+        <ul>
+            <li class="active"><a href="/home">Dashboard</a></li>
+            <li><a href="/submitComplaint">Submit Complaint</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <h1>Dashboard</h1>
+            <span>Welcome <b th:text="${username}">User</b> 👋</span>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="cards">
+
+            <div class="card blue">
+                <h3>Total Complaints</h3>
+                <p th:text="${total}">0</p>
+            </div>
+
+            <div class="card orange">
+                <h3>Pending</h3>
+                <p th:text="${pending}">0</p>
+            </div>
+
+            <div class="card green">
+                <h3>Resolved</h3>
+                <p th:text="${resolved}">0</p>
+            </div>
+
+        </div>
+
+        <!-- ACTIVITY SECTION -->
+        <div class="box">
+            <h3>Complaint Activity</h3>
+
+            <!-- visual bars -->
+            <div style="display:flex; gap:10px; align-items:flex-end; height:120px; margin-top:15px;">
+                <div style="width:18px;height:60%;background:#6366f1;border-radius:6px;"></div>
+                <div style="width:18px;height:80%;background:#3b82f6;border-radius:6px;"></div>
+                <div style="width:18px;height:40%;background:#22c55e;border-radius:6px;"></div>
+                <div style="width:18px;height:90%;background:#f59e0b;border-radius:6px;"></div>
+                <div style="width:18px;height:70%;background:#6366f1;border-radius:6px;"></div>
+            </div>
+        </div>
+
+        <!-- RECENT COMPLAINTS -->
+        <div class="box">
+            <h3>Recent Complaints</h3>
+
+            <table>
+                <tr>
+                   
+                    <th>Title</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr th:each="c : ${complaints}">
+                   
+                    <td th:text="${c.title}"></td>
+                    <td>
+                        <span th:text="${c.status}"
+                              th:classappend="${c.status=='PENDING'} ? 'badge pending' :
+                                              (${c.status=='RESOLVED'} ? 'badge resolved' :
+                                              'badge progress')">
+                        </span>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(complaints)}">
+                    <td colspan="3">No complaints submitted yet</td>
+                </tr>
+            </table>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

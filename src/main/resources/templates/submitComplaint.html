@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Submit Complaint</title>
+
+<link rel="stylesheet" th:href="@{/css/submit.css}">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>CMS</h2>
+        <ul>
+            <li><a href="/home">Dashboard</a></li>
+            <li class="active"><a href="#">Submit Complaint</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+        <div class="center-wrapper">
+
+            <h1 class="page-title">Submit Complaint</h1>
+
+            <div class="form-box">
+                <form action="/submitComplaint" method="post">
+
+                    <div class="input-group">
+                        <label>Title</label>
+                        <input type="text" name="title" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Category</label>
+                        <select name="category">
+                            <option>Water</option>
+                            <option>Electricity</option>
+                            <option>Road</option>
+                            <option>Garbage</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit">Submit Complaint</button>
+
+                </form>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
